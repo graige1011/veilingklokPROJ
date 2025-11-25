@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using VeilingKlok.Models;
-
+using VeilingKlok.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace VeilingKlok.Controllers
 {
@@ -8,32 +9,36 @@ namespace VeilingKlok.Controllers
     [Route("api/[controller]")]
     public class ProductController : ControllerBase
     {
-        // get api/product
-        [HttpGet]
-        public ActionResult<List<Product>> GetAllProducts()
+        private readonly ApplicationDbContext _db;
+
+        public ProductController(ApplicationDbContext db)
         {
-            return Ok(Product.Products);
+            _db = db;
         }
-        [HttpGet("{id}")]
-        public ActionResult<Product> GetProductById(int id)
+
+        [HttpGet]
+        public async Task<ActionResult<List<Product>>> GetAllProducts()
         {
-            var product = Product.Products.FirstOrDefault(p => p.Id == id);
+            return Ok(await _db.Products.ToListAsync());
+        }
+
+        [HttpGet("{id}")]
+        public async Task<ActionResult<Product>> GetProductById(int id)
+        {
+            var product = await _db.Products.FindAsync(id);
+
             if (product == null)
-            {
                 return NotFound();
-            }
+
             return Ok(product);
         }
-        [HttpGet("test")]
-        public string GetTestString()
-        {             
-            return "endpoint werkt";
-        }
-        // post api/product
+
         [HttpPost]
-        public ActionResult<Product> CreateProduct(Product newProduct)
+        public async Task<ActionResult<Product>> CreateProduct(Product newProduct)
         {
-            Product.Products.Add(newProduct);
+            _db.Products.Add(newProduct);
+            await _db.SaveChangesAsync();
+
             return CreatedAtAction(nameof(GetProductById), new { id = newProduct.Id }, newProduct);
         }
     }
