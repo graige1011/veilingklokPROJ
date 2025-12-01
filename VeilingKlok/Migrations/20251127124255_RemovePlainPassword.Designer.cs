@@ -11,8 +11,8 @@ using VeilingKlok.Data;
 namespace VeilingKlok.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20251125074114_InitialCreate")]
-    partial class InitialCreate
+    [Migration("20251127124255_RemovePlainPassword")]
+    partial class RemovePlainPassword
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -23,6 +23,30 @@ namespace VeilingKlok.Migrations
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
+
+            modelBuilder.Entity("VeilingKlok.Models.Gebruiker", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PasswordHash")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Gebruikers");
+                });
 
             modelBuilder.Entity("VeilingKlok.Models.Product", b =>
                 {

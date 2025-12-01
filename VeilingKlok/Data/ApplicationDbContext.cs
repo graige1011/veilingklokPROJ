@@ -10,6 +10,10 @@ namespace VeilingKlok.Data
         {
         }
 
+        // Existing Products table
         public DbSet<Product> Products { get; set; }
+
+        // ✅ NEW Users (Gebruikers) table
+        public DbSet<Gebruiker> Gebruikers { get; set; }
     }
 }

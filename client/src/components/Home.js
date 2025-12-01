@@ -8,15 +8,15 @@ function Home() {
   const [plants, setPlants] = useState([]);
   const [timers, setTimers] = useState([]);
 
-  // 1) LOAD DATA FROM API ONCE
+  // 1) LOAD DATA FROM API
   useEffect(() => {
     async function loadPlants() {
       try {
-        const response = await fetch("https://localhost:7056/api/products");
+        const response = await fetch("http://localhost:5049/api/Product"); // ✅ FIXED URL
         const data = await response.json();
         setPlants(data);
 
-        // create countdown timers for each plant
+        // Create a timer per plant (example: 60 sec each)
         setTimers(data.map(() => 60));
       } catch (error) {
         console.error("API fout:", error);
@@ -39,31 +39,29 @@ function Home() {
 
   return (
     <div>
-      <nav className="navbar">
-        <h2>🌿 VeilingKlok</h2>
-        <ul>
-          <li><Link to="/">Home</Link></li>
-          <li><Link to="/over">Over ons</Link></li>
-          <li><Link to="/contact">Contact</Link></li>
-        </ul>
-      </nav>
+      
 
       <div className="home-container">
         <h1 className="home-title">Welkom bij de Plantenveiling</h1>
 
         <div className="plant-list">
-          {plants.map((plant, index) => (
-            <div className="plant-card" key={plant.id || index}>
-              <div className="plant-name">{plant.name}</div>
-              <div className="plant-description">{plant.description}</div>
+          {plants.length === 0 ? (
+            <p style={{ color: "white" }}>Geen producten gevonden...</p>
+          ) : (
+            plants.map((plant, index) => (
+              <div className="plant-card" key={plant.id || index}>
+                
+                <div className="plant-name">{plant.name}</div>
+                <div className="plant-description">{plant.description}</div>
+                
+                <div className="countdown">
+                  Tijd over: {timers[index]} seconden
+                </div>
 
-              <div className="countdown">
-                Tijd over: {timers[index]} seconden
+                <button className="bid-button">Bied nu</button>
               </div>
-
-              <button className="bid-button">Bied nu</button>
-            </div>
-          ))}
+            ))
+          )}
         </div>
       </div>
 

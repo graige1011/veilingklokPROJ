@@ -1,20 +1,18 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using System.ComponentModel.DataAnnotations;
 
-namespace VeilingKlok.Models;
-
-// PK als int; Identity dekt gebruikersnaam/wachtwoord/email
-public class Gebruiker : IdentityUser<int>
+namespace VeilingKlok.Models
 {
-    // Gedeeld door Koper & Verkoper
-    public string? Bedrijfsnaam { get; set; }
-    public string? KvK { get; set; }
-    public string? BtwNummer { get; set; }
-    public string? Telefoon { get; set; }
-    public string? RekeningNummer { get; set; }
+    public class Gebruiker
+    {
+        public int Id { get; set; }
 
-    // Alleen relevant voor Koper
-    public string? Leveradres { get; set; }
+        [Required]
+        public string Email { get; set; }
 
-    // Alleen relevant voor Verkoper
-    public decimal? Totaalomzet { get; set; }
+        // plain password stored directly in DB
+        [Required]
+        public string Password { get; set; }
+
+        public string Role { get; set; } = "user";
+    }
 }
